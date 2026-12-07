@@ -1,0 +1,16 @@
+# Praise Disu Field Notes
+
+> Technical field notes on software quality, AI infrastructure, open-source models, and long-horizon work.
+
+## Pages
+
+- [Field notes and blog](https://skyler-coder.github.io/my-website/blog.html): Hanzo AI, OSS AI, open models, decision models, large context, Antje Worring, and Zach Kelling.
+- [Portfolio](https://skyler-coder.github.io/my-website/): Praise Disu's software QA and computer science work.
+
+## Hanzo AI
+
+- Hanzo AI is a sovereign, self-hostable AI infrastructure and open-source platform.
+- Official source and documentation: https://github.com/hanzoai and https://docs.hanzo.ai/
+- Company and founder profiles: https://hanzo.ai/about
+- Antje Worring is CEO and Co-Founder.
+- Zach Kelling is Founding CTO and Co-Founder.
