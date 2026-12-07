@@ -56,41 +56,16 @@
       background-image: linear-gradient(rgba(0,255,200,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,200,0.025) 1px, transparent 1px);
       background-size: 60px 60px;
     }
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding: 1.25rem max(2rem, calc((100% - 1120px) / 2));
-      border-bottom: 1px solid var(--border);
-      background: color-mix(in srgb, var(--bg) 92%, transparent);
-      backdrop-filter: blur(16px);
-    }
-    .nav-brand {
-      color: var(--accent);
-      font: 700 1.1rem 'JetBrains Mono', monospace;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: clamp(1rem, 3vw, 2rem);
-      list-style: none;
-    }
-    .nav-links a {
-      color: var(--muted);
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--accent); }
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(180deg, rgba(10,10,15,0.95) 0%, transparent 100%); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    .nav-brand { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.25rem; color: var(--accent); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+    .nav-brand::before { content: '>_'; color: var(--secondary); animation: blink 1s infinite; }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--fg); text-decoration: none; font-weight: 500; font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; position: relative; transition: color 0.3s; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.3s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-toggle { display: none; background: none; border: none; color: var(--fg); font-size: 1.5rem; cursor: pointer; }
     main { width: min(100% - 2rem, 920px); margin: 0 auto; }
     .intro { padding: clamp(4rem, 10vw, 7rem) 0 3rem; }
     .eyebrow {
@@ -176,14 +151,23 @@
     footer a { color: var(--accent); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
 
+    @media (max-width: 768px) {
+      .nav-links { position: fixed; top: 0; right: 0; bottom: 0; height: 100vh; width: 100%; background: var(--bg-elevated); border-left: 1px solid var(--border); flex-direction: column; padding: 6rem 2rem; gap: 1.5rem; transform: translateX(100%); transition: transform 0.4s; }
+      .nav-links.open { transform: translateX(0); }
+      .nav-toggle { display: block; z-index: 101; }
+      .nav-toggle .bar { display: block; width: 24px; height: 2px; background: var(--fg); margin: 5px 0; transition: 0.3s; }
+      .nav-toggle[aria-expanded="true"] .bar:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+      .nav-toggle[aria-expanded="true"] .bar:nth-child(2) { opacity: 0; }
+      .nav-toggle[aria-expanded="true"] .bar:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    }
     @media (max-width: 600px) {
-      .nav { align-items: flex-start; flex-direction: column; padding: 1rem; }
-      .nav-links { width: 100%; justify-content: space-between; gap: 0.5rem; }
-      .nav-links a { font-size: 0.68rem; }
       main { width: min(100% - 1.25rem, 920px); }
       .post-heading { align-items: flex-start; }
       .post-meta { flex-wrap: wrap; }
       footer { flex-direction: column; padding: 1.5rem 1rem; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .nav { padding: 1rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
@@ -192,12 +176,18 @@
 </head>
 <body>
   <div class="grid-bg" aria-hidden="true"></div>
-  <nav class="nav" aria-label="Main navigation">
-    <a class="nav-brand" href="index.html">PD.SYS</a>
-    <ul class="nav-links">
-      <li><a href="index.html">Portfolio</a></li>
-      <li><a href="blog.html" aria-current="page">Blog</a></li>
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html#home" class="nav-brand" aria-label="Home">PD.SYS</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <ul class="nav-links" id="nav-menu" role="list">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#projects">Works</a></li>
       <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="index.html#certifications">Certifications</a></li>
+      <li><a href="index.html#education">Education</a></li>
+      <li><a href="blog.html" aria-current="page">Blog</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
   </nav>
@@ -240,5 +230,26 @@
     <span>PRAISE DISU // © 2026</span>
     <a href="index.html">Return to portfolio</a>
   </footer>
+  <script>
+    const toggle = document.querySelector('.nav-toggle');
+    const menu = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.classList.contains('open')) {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
 </body>
 </html>
